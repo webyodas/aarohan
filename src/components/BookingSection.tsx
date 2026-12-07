@@ -455,7 +455,7 @@ export function BookingSection({
                         autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Sunita Patil…"
+                        placeholder="Enter full name"
                         className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                       />
                     </div>
@@ -476,7 +476,7 @@ export function BookingSection({
                         autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="e.g. 98200 12345…"
+                        placeholder="Enter phone number"
                         className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm text-[var(--ink-primary)] tabular-nums placeholder:text-[var(--ink-muted)]"
                       />
                     </div>
@@ -494,7 +494,7 @@ export function BookingSection({
                         type="text"
                         value={ageOrGrade}
                         onChange={(e) => setAgeOrGrade(e.target.value)}
-                        placeholder="e.g. Class 10 / 15 yrs…"
+                        placeholder="Enter age or grade"
                         className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                       />
                     </div>
@@ -514,7 +514,7 @@ export function BookingSection({
                         spellCheck={false}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="e.g. name@email.com…"
+                        placeholder="Enter email address"
                         className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                       />
                     </div>
@@ -533,7 +533,7 @@ export function BookingSection({
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Briefly share screen focus, stream decision, or anything you’d like the counsellor to know…"
+                      placeholder="Add any notes or questions (optional)"
                       className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                     />
                   </div>
