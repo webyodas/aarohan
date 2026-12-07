@@ -1,0 +1,24 @@
+{
+  "name": "Aarohan Counselling & Guidance Center",
+  "short_name": "Aarohan",
+  "description": "Child, Student, Career, Parents & Overseas Education Counselling in Palghar West & Online.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7FBFF",
+  "theme_color": "#062357",
+  "icons": [
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/aarohan-emblem.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
