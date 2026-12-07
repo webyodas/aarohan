@@ -9,14 +9,9 @@ interface HeroProps {
   onExploreCompass: () => void;
 }
 
-export function Hero({ counselors, onScheduleClick, onExploreCompass }: HeroProps) {
+export function Hero({ onScheduleClick, onExploreCompass }: HeroProps) {
   const visualRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
-
-  const leadNames =
-    counselors.length <= 1
-      ? counselors[0]?.name || 'Prahlad Rawal'
-      : `${counselors[0]?.name || 'Prahlad Rawal'} + ${counselors.length - 1} more`;
 
   // Subtle vertical parallax depth as user scrolls away from hero
   useEffect(() => {
@@ -111,7 +106,7 @@ export function Hero({ counselors, onScheduleClick, onExploreCompass }: HeroProp
                   Palghar West &amp; Online Guidance
                 </p>
                 <p className="text-sm font-semibold text-[var(--ink-primary)]">
-                  Personal sessions with {leadNames}
+                  1-on-1 Personal &amp; Family Sessions
                 </p>
               </div>
             </div>
