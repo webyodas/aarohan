@@ -68,14 +68,12 @@ export function Hero({ counselors, onScheduleClick, onExploreCompass }: HeroProp
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <h1 className="font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.45rem]">
+            <h1 className="font-display text-[2.25rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.45rem]">
               Distraction is not your enemy,{' '}
-              <span className="mt-1 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="inline-block rounded-full bg-[#FF941A] px-4 py-0.5 text-[#062357] shadow-xs">
-                  Direction
-                </span>
-                <span className="text-[#1669D9]">is your solution.</span>
-              </span>
+              <span className="text-[#E07600] underline decoration-[#FF941A] decoration-4 underline-offset-4">
+                Direction
+              </span>{' '}
+              <span className="text-[#1669D9]">is your solution.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
