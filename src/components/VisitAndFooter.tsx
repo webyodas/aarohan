@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { CENTER_INFO } from '../data/aarohanContent';
 
-export function VisitAndFooter() {
-  const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
+interface VisitAndFooterProps {
+  onOpenLegal?: (doc: 'privacy' | 'terms') => void;
+}
 
+export function VisitAndFooter({ onOpenLegal }: VisitAndFooterProps) {
   return (
     <>
       <section id="visit" className="py-12 sm:py-16">
@@ -93,20 +94,30 @@ export function VisitAndFooter() {
             </div>
 
             <div className="flex flex-wrap items-center gap-5 text-sm text-blue-100/90">
-              <button
-                type="button"
-                onClick={() => setLegalDoc('privacy')}
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  if (onOpenLegal) {
+                    e.preventDefault();
+                    onOpenLegal('privacy');
+                  }
+                }}
                 className="cursor-pointer transition-colors hover:text-white"
               >
                 Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => setLegalDoc('terms')}
+              </a>
+              <a
+                href="/terms-and-conditions"
+                onClick={(e) => {
+                  if (onOpenLegal) {
+                    e.preventDefault();
+                    onOpenLegal('terms');
+                  }
+                }}
                 className="cursor-pointer transition-colors hover:text-white"
               >
                 Terms &amp; Conditions
-              </button>
+              </a>
             </div>
           </div>
 
@@ -123,105 +134,6 @@ export function VisitAndFooter() {
           </div>
         </div>
       </footer>
-
-      {legalDoc && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#062357]/60 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="legal-modal-title"
-          onClick={() => setLegalDoc(null)}
-        >
-          <div
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#062357]/12 bg-white p-6 text-[#062357] shadow-2xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-[#062357]/10 pb-4">
-              <div>
-                <h3 id="legal-modal-title" className="font-display text-xl font-bold text-[#062357]">
-                  {legalDoc === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
-                </h3>
-                <p className="mt-1 text-xs text-[#526A92]">
-                  Aarohan Counselling &amp; Guidance Center, Palghar West
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLegalDoc(null)}
-                aria-label="Close"
-                className="rounded-xl border border-[#062357]/12 bg-[#F6FAFF] p-2 text-[#526A92] hover:text-[#062357]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {legalDoc === 'privacy' ? (
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#2B436E]">
-                <p>
-                  Aarohan Counselling &amp; Guidance Center respects your privacy and handles all personal and
-                  counselling inquiry details with strict confidentiality.
-                </p>
-                <div>
-                  <h4 className="font-bold text-[#062357]">1. Information We Collect</h4>
-                  <p className="mt-1">
-                    When you submit an appointment request, we collect your name, phone number, optional email
-                    address, who the session is for (child, student, parent, or adult), preferred counsellor,
-                    session mode, preferred date/time slot, and any notes you choose to share.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#062357]">2. How We Use Your Information</h4>
-                  <p className="mt-1">
-                    Your details are used solely to schedule, confirm, and conduct your counselling session and
-                    to follow up via phone or WhatsApp regarding your appointment. We never sell, rent, or
-                    share your personal data with third-party marketers.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#062357]">3. Confidentiality &amp; Data Requests</h4>
-                  <p className="mt-1">
-                    All session discussions and inquiry records are kept confidential. You may request access
-                    to, correction of, or deletion of your inquiry data at any time by contacting{' '}
-                    <a href={`mailto:${CENTER_INFO.email}`} className="font-semibold text-[#1669D9] underline">
-                      {CENTER_INFO.email}
-                    </a>{' '}
-                    or calling {CENTER_INFO.phoneDisplay}.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#2B436E]">
-                <p>
-                  By booking a session or using this website, you agree to the following terms for Aarohan
-                  Counselling &amp; Guidance Center.
-                </p>
-                <div>
-                  <h4 className="font-bold text-[#062357]">1. Appointments &amp; Rescheduling</h4>
-                  <p className="mt-1">
-                    Submitting the booking form is an appointment request. Our team will confirm your exact
-                    slot via phone or WhatsApp. Please notify us in advance if you need to reschedule or cancel.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#062357]">2. Scope of Counselling</h4>
-                  <p className="mt-1">
-                    Aarohan provides child, student, career, parent, and overseas education counselling and
-                    guidance. Our services are not a substitute for emergency medical or psychiatric crisis care.
-                    In an immediate emergency, please contact local emergency services or a medical hospital.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#062357]">3. Minors &amp; Parental Consent</h4>
-                  <p className="mt-1">
-                    Bookings for children or school students under 18 should be made with the knowledge and
-                    consent of a parent or legal guardian.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

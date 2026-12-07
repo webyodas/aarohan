@@ -6,6 +6,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { CounselorsSection } from './components/CounselorsSection';
 import { BookingSection } from './components/BookingSection';
 import { VisitAndFooter } from './components/VisitAndFooter';
+import { LegalPage } from './components/LegalPage';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { SERVICES, type CompassPath } from './data/aarohanContent';
 import { clamp, prefersReducedMotion, smoothDamp } from './motion/oilMotion';
@@ -19,6 +20,35 @@ export function App() {
   const [selectedCounselorId, setSelectedCounselorId] = useState<number | null>(1);
   const [selectedFocusPillar, setSelectedFocusPillar] = useState<string>('');
   const [selectedAudience, setSelectedAudience] = useState<string>('Student');
+  const [legalPage, setLegalPage] = useState<'privacy' | 'terms' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    if (window.location.pathname === '/privacy-policy') return 'privacy';
+    if (window.location.pathname === '/terms-and-conditions') return 'terms';
+    return null;
+  });
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.pathname === '/privacy-policy') setLegalPage('privacy');
+      else if (window.location.pathname === '/terms-and-conditions') setLegalPage('terms');
+      else setLegalPage(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openLegalPage = (doc: 'privacy' | 'terms') => {
+    const targetPath = doc === 'privacy' ? '/privacy-policy' : '/terms-and-conditions';
+    window.history.pushState({}, '', targetPath);
+    setLegalPage(doc);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openHomePage = () => {
+    window.history.pushState({}, '', '/');
+    setLegalPage(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const loadCounselors = useCallback(async () => {
     const active = await fetchActiveCounselors();
@@ -101,8 +131,20 @@ export function App() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
 
-      <Navbar onScheduleClick={() => scrollToSection('book')} />
+      <Navbar
+        onScheduleClick={() => {
+          if (legalPage) openHomePage();
+          setTimeout(() => scrollToSection('book'), 50);
+        }}
+      />
 
+      {legalPage ? (
+        <LegalPage
+          docType={legalPage}
+          onBack={openHomePage}
+          onSwitchDoc={openLegalPage}
+        />
+      ) : (
       <main>
         <Hero
           counselors={counselors}
@@ -136,8 +178,9 @@ export function App() {
           onChangeAudience={setSelectedAudience}
         />
       </main>
+      )}
 
-      <VisitAndFooter />
+      <VisitAndFooter onOpenLegal={openLegalPage} />
 
       <MobileStickyBar onScheduleClick={() => scrollToSection('book')} />
     </div>
