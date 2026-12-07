@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { KineticMarquee } from './components/KineticMarquee';
 import { ClarityCompass } from './components/ClarityCompass';
 import { ServicesSection } from './components/ServicesSection';
 import { CounselorsSection } from './components/CounselorsSection';
@@ -111,7 +110,6 @@ export function App() {
           onExploreCompass={() => scrollToSection('compass')}
         />
 
-        <KineticMarquee />
 
         <ClarityCompass onSelectPath={handleCompassSelect} />
 
