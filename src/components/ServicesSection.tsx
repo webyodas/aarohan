@@ -154,7 +154,10 @@ export function ServicesSection({ selectedService, onSelectService }: ServicesSe
                 <div className="mt-5 border-t border-[#062357]/8 pt-4">
                   <button
                     type="button"
-                    onClick={() => onSelectService(service.title)}
+                    onClick={() => {
+                      onSelectService(service.title);
+                      document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     className={`aarohan-btn inline-flex items-center gap-2 text-xs font-bold ${
                       isSelected
                         ? 'text-[#062357]'
