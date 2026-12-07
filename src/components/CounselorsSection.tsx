@@ -222,14 +222,19 @@ function CounselorCard({
         )}
 
         <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--ink-secondary)] sm:grid-cols-2">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-[#FF8E16]" strokeWidth={1.8} aria-hidden="true" />
-            <span>{counselor.session_modes[0] || 'In-Person (Palghar West)'}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Video className="h-4 w-4 shrink-0 text-[#1669D9]" strokeWidth={1.8} aria-hidden="true" />
-            <span>{counselor.session_modes[1] || 'Online Video Session'}</span>
-          </div>
+          {counselor.session_modes.map((mode) => {
+            const isOnline = mode.toLowerCase().includes('online') || mode.toLowerCase().includes('video');
+            return (
+              <div key={mode} className="flex items-center gap-2">
+                {isOnline ? (
+                  <Video className="h-4 w-4 shrink-0 text-[#1669D9]" strokeWidth={1.8} aria-hidden="true" />
+                ) : (
+                  <MapPin className="h-4 w-4 shrink-0 text-[#FF8E16]" strokeWidth={1.8} aria-hidden="true" />
+                )}
+                <span>{mode}</span>
+              </div>
+            );
+          })}
           {counselor.languages && (
             <div className="flex items-center gap-2 sm:col-span-2">
               <Globe className="h-4 w-4 shrink-0 text-[#1669D9]" strokeWidth={1.8} aria-hidden="true" />
