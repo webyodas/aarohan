@@ -101,7 +101,6 @@ export function App() {
 
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      <div id="scroll-progress" ref={progressBarRef} aria-hidden="true" />
 
       <Navbar onScheduleClick={() => scrollToSection('book')} />
 
