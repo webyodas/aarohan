@@ -178,14 +178,6 @@ export function BookingSection({
                       {sessionMode}
                     </dd>
                   </div>
-                  {selectedFocusPillar && (
-                    <div className="flex items-start justify-between gap-3">
-                      <dt className="text-[var(--ink-muted)]">Starting Path</dt>
-                      <dd className="text-right font-semibold text-[#B94E00]">
-                        {selectedFocusPillar}
-                      </dd>
-                    </div>
-                  )}
                 </dl>
               </div>
 
