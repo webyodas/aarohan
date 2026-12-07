@@ -131,12 +131,13 @@ export function App() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
 
-      <Navbar
-        onScheduleClick={() => {
-          if (legalPage) openHomePage();
-          setTimeout(() => scrollToSection('book'), 50);
-        }}
-      />
+      {!legalPage && (
+        <Navbar
+          onScheduleClick={() => {
+            scrollToSection('book');
+          }}
+        />
+      )}
 
       {legalPage ? (
         <LegalPage
