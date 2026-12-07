@@ -84,7 +84,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     const istNow = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
     const dd = String(istNow.getUTCDate()).padStart(2, '0');
     const mm = String(istNow.getUTCMonth() + 1).padStart(2, '0');
-    const dayPrefix = `AAR-${dd}${mm}-`;
+    const yy = String(istNow.getUTCFullYear()).slice(-2);
+    const dayPrefix = `AAR-${dd}${mm}${yy}-`;
     const countRow = (await env.DB.prepare(
       'SELECT COUNT(*) as cnt FROM leads WHERE reference_code LIKE ?'
     )
