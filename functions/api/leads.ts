@@ -81,11 +81,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
       );
     }
 
-    const countRow = (await env.DB.prepare('SELECT COALESCE(MAX(id), 0) as maxId FROM leads').first()) as {
-      maxId?: number;
-    } | null;
-    const refNumber = 1001 + Number(countRow?.maxId || 0);
-    const referenceCode = `AAR-${refNumber}`;
+    const istNow = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+    const dd = String(istNow.getUTCDate()).padStart(2, '0');
+    const mm = String(istNow.getUTCMonth() + 1).padStart(2, '0');
+    const dayPrefix = `AAR-${dd}${mm}-`;
+    const countRow = (await env.DB.prepare(
+      'SELECT COUNT(*) as cnt FROM leads WHERE reference_code LIKE ?'
+    )
+      .bind(`${dayPrefix}%`)
+      .first()) as { cnt?: number } | null;
+    const seq = String(Number(countRow?.cnt || 0) + 1).padStart(2, '0');
+    const referenceCode = `${dayPrefix}${seq}`;
 
     const counselorId = body.counselor_id ? Number(body.counselor_id) : null;
     const counselorName = String(body.counselor_name || 'Prahlad Rawal').trim();
