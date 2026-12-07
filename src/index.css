@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7fbff;
+  --surface-card: #ffffff;
+  --surface-ice: #eaf3ff;
+  --surface-peach: #fff3e4;
+  --surface-navy: #062357;
+  --surface-navy-deep: #04183d;
+  --ink-primary: #062357;
+  --ink-secondary: #27406d;
+  --ink-muted: #4b6188;
+  --accent-blue: #1669d9;
+  --accent-amber: #ff941a;
+  --accent-amber-ink: #b94e00;
+  --border-hairline: rgba(6, 35, 87, 0.12);
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2.5px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.aarohan-btn {
+  transition: transform 220ms var(--ease-out-expo),
+    background-color 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo),
+    color 220ms var(--ease-out-expo);
+  touch-action: manipulation;
+}
+
+.aarohan-card {
+  transition: transform 320ms var(--ease-out-expo),
+    background-color 260ms var(--ease-out-expo),
+    border-color 260ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo);
+}
+
+/* Liquid top scroll progress indicator */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #1669d9 0%, #ff941a 100%);
+  z-index: 60;
+  pointer-events: none;
+  will-change: width;
+}
+
+/* Kinetic Scroll-Velocity Marquee */
+.marquee-strip {
+  overflow: hidden;
+  border-block: 1px solid rgba(6, 35, 87, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-right: 1.75rem;
+  white-space: nowrap;
+}
+
+/* Ascending Stair-Step Tiles (Clarity Compass) */
+.ascent-tile {
+  transform: translate3d(0, var(--ascent-ty, 0px), 0);
+  opacity: var(--ascent-opacity, 1);
+  will-change: transform, opacity;
+}
+
+/* Depth-Scale Services Cards */
+.depth-card {
+  transform: translate3d(0, var(--depth-ty, 0px), 0) scale(var(--depth-scale, 1));
+  opacity: var(--depth-opacity, 1);
+  will-change: transform, opacity;
+}
+
+/* Quote Highlight Sweep */
+.quote-highlight-pill {
+  position: relative;
+  display: inline-block;
+  padding: 0.1rem 0.85rem;
+  border-radius: 9999px;
+  color: #062357;
+  z-index: 1;
+}
+
+.quote-highlight-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #ff941a;
+  z-index: -1;
+  transform-origin: left center;
+  transform: scaleX(var(--pill-sweep, 1));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ascent-tile,
+  .depth-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .quote-highlight-pill::before {
+    transform: scaleX(1) !important;
+  }
+  #scroll-progress {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

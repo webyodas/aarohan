@@ -1,0 +1,123 @@
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CENTER_INFO } from '../data/aarohanContent';
+
+export function VisitAndFooter() {
+  return (
+    <>
+      <section id="visit" className="py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 rounded-[1.75rem] border border-[var(--border-hairline)] bg-[#EDF5FF] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+                Visit Aarohan Center in Palghar West
+              </h2>
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                Walk in for an in-person consultation or reach out by phone and WhatsApp to arrange an online session from anywhere.
+              </p>
+
+              <div className="mt-6 space-y-3.5 text-sm text-[var(--ink-primary)]">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#FF8E16]" strokeWidth={1.9} aria-hidden="true" />
+                  <span className="font-medium leading-relaxed">{CENTER_INFO.address}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="h-5 w-5 shrink-0 text-[#1669D9]" strokeWidth={1.9} aria-hidden="true" />
+                  <a href={CENTER_INFO.phoneHref} className="font-semibold hover:text-[#1669D9] tabular-nums">
+                    {CENTER_INFO.phoneDisplay}
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 shrink-0 text-[#1669D9]" strokeWidth={1.9} aria-hidden="true" />
+                  <a href={`mailto:${CENTER_INFO.email}`} className="font-medium hover:text-[#1669D9]">
+                    {CENTER_INFO.email}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 lg:col-span-5">
+              <a
+                href={CENTER_INFO.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aarohan-btn flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-white px-5 py-4 text-sm font-semibold text-[var(--ink-primary)] shadow-xs hover:border-[#1669D9]/50"
+              >
+                <span>Open Directions on Google Maps</span>
+                <ArrowUpRight className="h-4.5 w-4.5 text-[#1669D9]" strokeWidth={2} aria-hidden="true" />
+              </a>
+
+              <a
+                href={`${CENTER_INFO.whatsappHref}?text=${encodeURIComponent(
+                  'Namaste Aarohan Counselling Center, I would like to inquire about scheduling a counselling session.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aarohan-btn flex items-center justify-between rounded-2xl bg-[#062357] px-5 py-4 text-sm font-semibold text-white shadow-sm hover:bg-[#0B357E]"
+              >
+                <span className="flex items-center gap-2.5">
+                  <MessageCircle className="h-4.5 w-4.5 text-[#FF941A]" strokeWidth={2} aria-hidden="true" />
+                  <span>Chat directly on WhatsApp</span>
+                </span>
+                <ArrowUpRight className="h-4.5 w-4.5 text-[#FF941A]" strokeWidth={2} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-[#04183D] pb-32 pt-12 text-white md:pb-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-8 border-b border-white/12 pb-8 md:flex-row md:items-center">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/assets/aarohan-emblem-light.png"
+                alt="Aarohan emblem"
+                width={44}
+                height={36}
+                className="h-10 w-auto shrink-0 object-contain"
+              />
+              <span className="h-8 w-px bg-white/20" aria-hidden="true" />
+              <div>
+                <img
+                  src="/assets/aarohan-wordmark-light.png"
+                  alt="Aarohan"
+                  width={136}
+                  height={20}
+                  className="h-4.5 w-auto object-contain object-left"
+                />
+                <p className="mt-1 text-xs text-blue-200/85">{CENTER_INFO.tagline}</p>
+              </div>
+            </div>
+
+            <nav className="flex flex-wrap items-center gap-5 text-sm text-blue-100/90" aria-label="Footer navigation">
+              <a href="#compass" className="hover:text-white">
+                Focus Journey
+              </a>
+              <a href="#services" className="hover:text-white">
+                Services
+              </a>
+              <a href="#counselors" className="hover:text-white">
+                Counsellors
+              </a>
+              <a href="#book" className="hover:text-white">
+                Appointment
+              </a>
+            </nav>
+          </div>
+
+          <div className="mt-7 flex flex-col items-start justify-between gap-3 text-xs text-blue-200/75 sm:flex-row sm:items-center">
+            <p>© {new Date().getFullYear()} Aarohan Counselling &amp; Guidance Center, Palghar West.</p>
+            <a
+              href="https://webyodas.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-200/55 transition-colors duration-200 hover:text-blue-100"
+            >
+              Website by WebYodas
+            </a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
