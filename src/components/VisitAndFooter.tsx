@@ -88,21 +88,6 @@ export function VisitAndFooter() {
                 <p className="mt-1 text-xs text-blue-200/85">{CENTER_INFO.tagline}</p>
               </div>
             </div>
-
-            <nav className="flex flex-wrap items-center gap-5 text-sm text-blue-100/90" aria-label="Footer navigation">
-              <a href="#compass" className="hover:text-white">
-                Focus Journey
-              </a>
-              <a href="#services" className="hover:text-white">
-                Services
-              </a>
-              <a href="#counselors" className="hover:text-white">
-                Counsellors
-              </a>
-              <a href="#book" className="hover:text-white">
-                Appointment
-              </a>
-            </nav>
           </div>
 
           <div className="mt-7 flex flex-col items-start justify-between gap-3 text-xs text-blue-200/75 sm:flex-row sm:items-center">
