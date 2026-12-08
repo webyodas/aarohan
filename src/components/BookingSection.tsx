@@ -402,15 +402,26 @@ export function BookingSection({
                       >
                         Preferred Date
                       </label>
-                      <input
-                        id="preferred-date"
-                        name="preferred_date"
-                        type="date"
-                        min={todayIso}
-                        value={preferredDate}
-                        onChange={(e) => setPreferredDate(e.target.value)}
-                        className="mt-2 w-full rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm font-medium text-[var(--ink-primary)] tabular-nums"
-                      />
+                      <div className="relative mt-2">
+                        <div className="flex w-full items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[#F7FBFF] px-4 py-3 text-sm font-medium tabular-nums">
+                          <span className={preferredDate ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'}>
+                            {preferredDate
+                              ? preferredDate.split('-').reverse().join('/')
+                              : 'DD/MM/YYYY'}
+                          </span>
+                          <Calendar className="h-4 w-4 text-[#1669D9]" aria-hidden="true" />
+                        </div>
+                        <input
+                          id="preferred-date"
+                          name="preferred_date"
+                          type="date"
+                          min={todayIso}
+                          value={preferredDate}
+                          onChange={(e) => setPreferredDate(e.target.value)}
+                          aria-label="Preferred Date (DD/MM/YYYY)"
+                          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                        />
+                      </div>
                     </div>
                   </div>
 
