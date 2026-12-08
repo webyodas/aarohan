@@ -30,6 +30,7 @@ function PathIcon({ name }: { name: CompassPath['iconName'] }) {
 
 export function ClarityCompass({ onSelectPath }: ClarityCompassProps) {
   const [activeId, setActiveId] = useState<string>(COMPASS_PATHS[0].id);
+  const detailRef = useRef<HTMLDivElement>(null);
   const current = COMPASS_PATHS.find((p) => p.id === activeId) || COMPASS_PATHS[0];
 
   const gridRef = useRef<HTMLDivElement>(null);
@@ -116,7 +117,12 @@ export function ClarityCompass({ onSelectPath }: ClarityCompassProps) {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setActiveId(item.id)}
+                onClick={() => {
+                  setActiveId(item.id);
+                  if (window.innerWidth < 1024) {
+                    detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }
+                }}
                 className={`ascent-tile aarohan-card flex flex-col items-start rounded-2xl border p-4 text-left ${
                   selected
                     ? 'border-[#062357] bg-[#062357] text-white shadow-lg shadow-[#062357]/15'
@@ -152,6 +158,7 @@ export function ClarityCompass({ onSelectPath }: ClarityCompassProps) {
         </div>
 
         <div
+          ref={detailRef}
           role="tabpanel"
           className="mt-5 rounded-[1.75rem] border border-[var(--border-hairline)] bg-white p-6 shadow-sm sm:p-8"
         >
