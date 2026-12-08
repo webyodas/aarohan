@@ -1,5 +1,11 @@
+import { sendWebPush } from './webpush';
+
 interface Env {
   DB: D1Database;
+  VAPID_PUBLIC_KEY?: string;
+  VAPID_PRIVATE_KEY?: string;
+  VAPID_X?: string;
+  VAPID_Y?: string;
 }
 
 const CORS_HEADERS = {
@@ -125,6 +131,44 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
     const created = await env.DB.prepare('SELECT * FROM leads WHERE id = ?')
       .bind(res.meta.last_row_id)
       .first();
+
+    if (env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY && env.VAPID_X && env.VAPID_Y) {
+      try {
+        const subs = await env.DB.prepare(
+          'SELECT endpoint, p256dh, auth FROM push_subscriptions'
+        ).all();
+        const list = (subs.results || []) as Array<{
+          endpoint: string;
+          p256dh: string;
+          auth: string;
+        }>;
+        await Promise.all(
+          list.map(async (sub) => {
+            const status = await sendWebPush(
+              sub,
+              {
+                title: `New Booking: ${name}`,
+                body: `${serviceRequested} with ${counselorName} (${referenceCode})`,
+                url: '/?tab=leads',
+              },
+              {
+                publicKey: env.VAPID_PUBLIC_KEY!,
+                x: env.VAPID_X!,
+                y: env.VAPID_Y!,
+                d: env.VAPID_PRIVATE_KEY!,
+              }
+            );
+            if (status === 404 || status === 410) {
+              await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?')
+                .bind(sub.endpoint)
+                .run();
+            }
+          })
+        );
+      } catch {
+        // Non-fatal: booking already saved
+      }
+    }
 
     return new Response(
       JSON.stringify({

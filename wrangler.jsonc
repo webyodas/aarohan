@@ -3,6 +3,12 @@
   "pages_build_output_dir": "dist",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "VAPID_PUBLIC_KEY": "BMTPSwOxISbQ4sMj3AiZO_DqhJveYFvpe2lw8RIVaSOMk84lrm4GYj2jOOLQeRAjOkJQ_GnbXRr9ziBCCCjJJZA",
+    "VAPID_PRIVATE_KEY": "22tkNW2bfwfOmqWLzMmPQb9o8WzOKe3TNgba9D7CJoE",
+    "VAPID_X": "xM9LA7EhJtDiwyPcCJk78OqEm95gW-l7aXDxEhVpI4w",
+    "VAPID_Y": "k84lrm4GYj2jOOLQeRAjOkJQ_GnbXRr9ziBCCCjJJZA"
+  },
   "d1_databases": [
     {
       "binding": "DB",
