@@ -120,7 +120,7 @@ export function ClarityCompass({ onSelectPath }: ClarityCompassProps) {
                 onClick={() => {
                   setActiveId(item.id);
                   if (window.innerWidth < 1024) {
-                    detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }
                 }}
                 className={`ascent-tile aarohan-card flex flex-col items-start rounded-2xl border p-4 text-left ${
