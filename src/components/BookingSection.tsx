@@ -52,6 +52,51 @@ export function BookingSection({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [confirmedLead, setConfirmedLead] = useState<CreatedLead | null>(null);
+  const [authUser, setAuthUser] = useState<{
+    id: number;
+    name: string;
+    email: string;
+    picture?: string;
+    phone?: string;
+    seeking_for?: string;
+    student_age_or_grade?: string;
+  } | null>(null);
+  const [myAppointments, setMyAppointments] = useState<
+    Array<{
+      id: number;
+      reference_code: string;
+      service_requested: string;
+      counselor_name: string;
+      preferred_date: string;
+      preferred_slot: string;
+      status: string;
+    }>
+  >([]);
+
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          setAuthUser(data.user);
+          setMyAppointments(data.appointments || []);
+          setName((prev) => prev || data.user.name || '');
+          setEmail((prev) => prev || data.user.email || '');
+          setPhone((prev) => prev || data.user.phone || '');
+          setAgeOrGrade((prev) => prev || data.user.student_age_or_grade || '');
+          if (data.user.seeking_for) {
+            onChangeAudience(data.user.seeking_for);
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSignOut = async () => {
+    await fetch('/api/auth/me', { method: 'DELETE' }).catch(() => {});
+    setAuthUser(null);
+    setMyAppointments([]);
+  };
 
   const todayIso = new Date().toISOString().split('T')[0];
 
@@ -259,6 +304,75 @@ export function BookingSection({
                         );
                       })}
                     </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-[var(--border-hairline)] bg-[#F7FBFF] p-4">
+                    {authUser ? (
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            {authUser.picture ? (
+                              <img
+                                src={authUser.picture}
+                                alt={authUser.name}
+                                className="h-9 w-9 rounded-full border border-[#062357]/15 object-cover"
+                              />
+                            ) : null}
+                            <div>
+                              <p className="text-sm font-bold text-[#062357]">{authUser.name}</p>
+                              <p className="text-xs text-[#526A92]">{authUser.email}</p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void handleSignOut()}
+                            className="rounded-lg border border-[#062357]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#526A92] hover:text-rose-700"
+                          >
+                            Sign out
+                          </button>
+                        </div>
+
+                        {myAppointments.length > 0 && (
+                          <div className="border-t border-[#062357]/10 pt-3">
+                            <p className="text-xs font-bold text-[#062357]">
+                              Your Previous Appointments ({myAppointments.length})
+                            </p>
+                            <div className="mt-2 space-y-1.5">
+                              {myAppointments.slice(0, 3).map((apt) => (
+                                <div
+                                  key={apt.id}
+                                  className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs"
+                                >
+                                  <span className="truncate font-semibold text-[#062357]">
+                                    {apt.reference_code} · {apt.service_requested}
+                                  </span>
+                                  <span className="shrink-0 rounded-full bg-[#EAF3FF] px-2 py-0.5 font-semibold text-[#1669D9]">
+                                    {apt.status}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                          <p className="text-xs font-bold text-[#062357]">
+                            Returning visitor or want to save your details?
+                          </p>
+                          <p className="text-xs text-[#526A92]">
+                            Sign in with Google to auto-fill your profile and view your appointments.
+                          </p>
+                        </div>
+                        <a
+                          href="/api/auth/google"
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#062357]/15 bg-white px-4 py-2 text-xs font-bold text-[#062357] shadow-xs transition-colors hover:border-[#1669D9]/45"
+                        >
+                          <span>Continue with Google</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
 
                   <div>

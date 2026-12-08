@@ -7,7 +7,8 @@
     "VAPID_PUBLIC_KEY": "BMTPSwOxISbQ4sMj3AiZO_DqhJveYFvpe2lw8RIVaSOMk84lrm4GYj2jOOLQeRAjOkJQ_GnbXRr9ziBCCCjJJZA",
     "VAPID_PRIVATE_KEY": "22tkNW2bfwfOmqWLzMmPQb9o8WzOKe3TNgba9D7CJoE",
     "VAPID_X": "xM9LA7EhJtDiwyPcCJk78OqEm95gW-l7aXDxEhVpI4w",
-    "VAPID_Y": "k84lrm4GYj2jOOLQeRAjOkJQ_GnbXRr9ziBCCCjJJZA"
+    "VAPID_Y": "k84lrm4GYj2jOOLQeRAjOkJQ_GnbXRr9ziBCCCjJJZA",
+    "SESSION_SECRET": "aarohan-cf-session-2026-x9k2m7"
   },
   "d1_databases": [
     {

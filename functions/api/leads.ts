@@ -1,4 +1,5 @@
 import { sendWebPush } from './webpush';
+import { verifySessionToken } from './auth/session';
 
 interface Env {
   DB: D1Database;
@@ -6,6 +7,7 @@ interface Env {
   VAPID_PRIVATE_KEY?: string;
   VAPID_X?: string;
   VAPID_Y?: string;
+  SESSION_SECRET?: string;
 }
 
 const CORS_HEADERS = {
@@ -102,16 +104,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
 
     const counselorId = body.counselor_id ? Number(body.counselor_id) : null;
     const counselorName = String(body.counselor_name || 'Prahlad Rawal').trim();
+    const secret = env.SESSION_SECRET || 'aarohan-cf-session-2026-x9k2m7';
+    const userId = await verifySessionToken(request.headers.get('Cookie'), secret);
 
     const res = await env.DB.prepare(
       `INSERT INTO leads (
-        reference_code, name, phone, email, seeking_for, student_age_or_grade,
+        reference_code, user_id, name, phone, email, seeking_for, student_age_or_grade,
         service_requested, focus_pillar, counselor_id, counselor_name,
         session_mode, preferred_date, preferred_slot, message, status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New')`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New')`
     )
       .bind(
         referenceCode,
+        userId,
         name,
         phone,
         String(body.email || '').trim(),
@@ -127,6 +132,24 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
         String(body.message || '').trim()
       )
       .run();
+
+    if (userId) {
+      await env.DB.prepare(
+        `UPDATE users
+         SET phone = COALESCE(NULLIF(?, ''), phone),
+             seeking_for = COALESCE(NULLIF(?, ''), seeking_for),
+             student_age_or_grade = COALESCE(NULLIF(?, ''), student_age_or_grade),
+             updated_at = datetime('now')
+         WHERE id = ?`
+      )
+        .bind(
+          phone,
+          String(body.seeking_for || '').trim(),
+          String(body.student_age_or_grade || '').trim(),
+          userId
+        )
+        .run();
+    }
 
     const created = await env.DB.prepare('SELECT * FROM leads WHERE id = ?')
       .bind(res.meta.last_row_id)
