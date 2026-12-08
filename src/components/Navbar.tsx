@@ -99,9 +99,14 @@ export function Navbar({ onScheduleClick, authUser, onOpenPortal }: NavbarProps)
             ) : (
               <a
                 href="/api/auth/google"
-                className="aarohan-btn inline-flex items-center gap-1.5 rounded-full border border-[#062357]/15 bg-white px-3.5 py-2 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:text-sm"
+                className="aarohan-btn inline-flex items-center gap-2 rounded-full border border-[#062357]/15 bg-white px-3.5 py-2 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:text-sm"
               >
-                <User className="h-3.5 w-3.5 text-[#1669D9]" aria-hidden="true" />
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                  <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6-2.19-6.98-5.14H1.04v3.14C3.05 21.17 7.21 24 12 24z" />
+                  <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.53-.39-2.34s.14-1.6.39-2.34V6.21H1.04C.38 7.52 0 9 0 10.69s.38 3.17 1.04 4.48l3.98-1.14z" />
+                  <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.83 1.04 6.21l3.98 3.14c.98-2.95 3.73-5.14 6.98-5.14z" />
+                </svg>
                 <span>Sign In</span>
               </a>
             )}
