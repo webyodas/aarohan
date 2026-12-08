@@ -31,7 +31,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   }
 
   const leadsRes = await env.DB.prepare(
-    `SELECT id, reference_code, service_requested, counselor_name, session_mode, preferred_date, preferred_slot, status, created_at
+    `SELECT id, reference_code, service_requested, counselor_name, session_mode, preferred_date, preferred_slot, status, session_summary, created_at
      FROM leads
      WHERE user_id = ? OR (email != '' AND email = ?)
      ORDER BY created_at DESC LIMIT 20`

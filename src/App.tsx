@@ -7,6 +7,11 @@ import { CounselorsSection } from './components/CounselorsSection';
 import { BookingSection } from './components/BookingSection';
 import { VisitAndFooter } from './components/VisitAndFooter';
 import { LegalPage } from './components/LegalPage';
+import {
+  ClientPortalModal,
+  type AuthUser,
+  type ClientAppointment,
+} from './components/ClientPortalModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { SERVICES, type CompassPath } from './data/aarohanContent';
 import { clamp, prefersReducedMotion, smoothDamp } from './motion/oilMotion';
@@ -20,6 +25,28 @@ export function App() {
   const [selectedCounselorId, setSelectedCounselorId] = useState<number | null>(1);
   const [selectedFocusPillar, setSelectedFocusPillar] = useState<string>('');
   const [selectedAudience, setSelectedAudience] = useState<string>('Student');
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [appointments, setAppointments] = useState<ClientAppointment[]>([]);
+  const [portalOpen, setPortalOpen] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          setAuthUser(data.user);
+          setAppointments(data.appointments || []);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSignOut = async () => {
+    await fetch('/api/auth/me', { method: 'DELETE' }).catch(() => {});
+    setAuthUser(null);
+    setAppointments([]);
+    setPortalOpen(false);
+  };
   const [legalPage, setLegalPage] = useState<'privacy' | 'terms' | null>(() => {
     if (typeof window === 'undefined') return null;
     if (window.location.pathname === '/privacy-policy') return 'privacy';
@@ -136,6 +163,8 @@ export function App() {
           onScheduleClick={() => {
             scrollToSection('book');
           }}
+          authUser={authUser}
+          onOpenPortal={() => setPortalOpen(true)}
         />
       )}
 
@@ -182,6 +211,17 @@ export function App() {
       )}
 
       <VisitAndFooter onOpenLegal={openLegalPage} />
+
+      {authUser && (
+        <ClientPortalModal
+          open={portalOpen}
+          user={authUser}
+          appointments={appointments}
+          onClose={() => setPortalOpen(false)}
+          onSignOut={() => void handleSignOut()}
+          onBookNew={() => scrollToSection('book')}
+        />
+      )}
 
       <MobileStickyBar onScheduleClick={() => scrollToSection('book')} />
     </div>

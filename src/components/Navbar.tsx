@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Phone, User } from 'lucide-react';
 import { CENTER_INFO } from '../data/aarohanContent';
+import type { AuthUser } from './ClientPortalModal';
 
 interface NavbarProps {
   onScheduleClick: () => void;
+  authUser?: AuthUser | null;
+  onOpenPortal?: () => void;
 }
 
 const MENU_ITEMS = [
@@ -14,7 +17,7 @@ const MENU_ITEMS = [
   { href: '#visit', label: 'Palghar West Center', sub: 'Directions, timings & direct contact' },
 ];
 
-export function Navbar({ onScheduleClick }: NavbarProps) {
+export function Navbar({ onScheduleClick, authUser, onOpenPortal }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -70,7 +73,36 @@ export function Navbar({ onScheduleClick }: NavbarProps) {
             </div>
           </a>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {authUser ? (
+              <button
+                type="button"
+                onClick={onOpenPortal}
+                className="aarohan-btn inline-flex items-center gap-2 rounded-full border border-[#062357]/15 bg-white py-1 pl-1.5 pr-3 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:text-sm"
+              >
+                {authUser.picture ? (
+                  <img
+                    src={authUser.picture}
+                    alt={authUser.name}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EAF3FF] text-[#1669D9]">
+                    <User className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                )}
+                <span className="max-w-[90px] truncate sm:max-w-[140px]">My Sessions</span>
+              </button>
+            ) : (
+              <a
+                href="/api/auth/google"
+                className="aarohan-btn inline-flex items-center gap-1.5 rounded-full border border-[#062357]/15 bg-white px-3.5 py-2 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:text-sm"
+              >
+                <User className="h-3.5 w-3.5 text-[#1669D9]" aria-hidden="true" />
+                <span>Sign In</span>
+              </a>
+            )}
+
             <button
               type="button"
               onClick={onScheduleClick}
