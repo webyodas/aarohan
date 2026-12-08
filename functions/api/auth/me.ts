@@ -49,6 +49,53 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   );
 };
 
+export const onRequestPatch: PagesFunction<Env> = async ({ env, request }) => {
+  const secret = env.SESSION_SECRET || 'aarohan-cf-session-2026-x9k2m7';
+  const userId = await verifySessionToken(request.headers.get('Cookie'), secret);
+  if (!userId) {
+    return new Response(JSON.stringify({ success: false, error: 'Not signed in' }), {
+      status: 401,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const body = (await request.json()) as {
+    name?: string;
+    phone?: string;
+    seeking_for?: string;
+    student_age_or_grade?: string;
+  };
+
+  await env.DB.prepare(
+    `UPDATE users
+     SET name = COALESCE(NULLIF(?, ''), name),
+         phone = ?,
+         seeking_for = ?,
+         student_age_or_grade = ?,
+         updated_at = datetime('now')
+     WHERE id = ?`
+  )
+    .bind(
+      String(body.name || '').trim(),
+      String(body.phone || '').trim(),
+      String(body.seeking_for || 'Student').trim(),
+      String(body.student_age_or_grade || '').trim(),
+      userId
+    )
+    .run();
+
+  const updated = await env.DB.prepare(
+    'SELECT id, email, name, picture, phone, seeking_for, student_age_or_grade, created_at FROM users WHERE id = ?'
+  )
+    .bind(userId)
+    .first();
+
+  return new Response(JSON.stringify({ success: true, user: updated }), {
+    status: 200,
+    headers: JSON_HEADERS,
+  });
+};
+
 export const onRequestDelete: PagesFunction<Env> = async () => {
   const headers = new Headers(JSON_HEADERS);
   headers.set(
