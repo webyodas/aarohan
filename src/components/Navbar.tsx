@@ -78,20 +78,23 @@ export function Navbar({ onScheduleClick, authUser, onOpenPortal }: NavbarProps)
               <button
                 type="button"
                 onClick={onOpenPortal}
-                className="aarohan-btn inline-flex items-center gap-2 rounded-full border border-[#062357]/15 bg-white py-1 pl-1.5 pr-3 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:text-sm"
+                aria-label={`${authUser.name} profile`}
+                className="aarohan-btn inline-flex items-center gap-2 rounded-full border border-[#062357]/15 bg-white p-1 text-xs font-bold text-[#062357] shadow-xs hover:border-[#1669D9]/45 sm:pl-1.5 sm:pr-3.5 sm:text-sm"
               >
                 {authUser.picture ? (
                   <img
                     src={authUser.picture}
                     alt={authUser.name}
-                    className="h-7 w-7 rounded-full object-cover"
+                    className="h-8 w-8 rounded-full object-cover sm:h-7 sm:w-7"
                   />
                 ) : (
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EAF3FF] text-[#1669D9]">
-                    <User className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF3FF] text-[#1669D9] sm:h-7 sm:w-7">
+                    <User className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   </span>
                 )}
-                <span className="max-w-[90px] truncate sm:max-w-[140px]">My Sessions</span>
+                <span className="hidden max-w-[120px] truncate sm:inline">
+                  {authUser.name.split(' ')[0]}
+                </span>
               </button>
             ) : (
               <a
