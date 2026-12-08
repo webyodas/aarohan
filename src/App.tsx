@@ -8,10 +8,10 @@ import { BookingSection } from './components/BookingSection';
 import { VisitAndFooter } from './components/VisitAndFooter';
 import { LegalPage } from './components/LegalPage';
 import {
-  ClientPortalModal,
   type AuthUser,
   type ClientAppointment,
 } from './components/ClientPortalModal';
+import { ClientProfilePage } from './components/ClientProfilePage';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { SERVICES, type CompassPath } from './data/aarohanContent';
 import { clamp, prefersReducedMotion, smoothDamp } from './motion/oilMotion';
@@ -27,7 +27,9 @@ export function App() {
   const [selectedAudience, setSelectedAudience] = useState<string>('Student');
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [appointments, setAppointments] = useState<ClientAppointment[]>([]);
-  const [portalOpen, setPortalOpen] = useState(false);
+  const [isProfilePage, setIsProfilePage] = useState(
+    () => typeof window !== 'undefined' && window.location.pathname === '/profile'
+  );
 
   useEffect(() => {
     fetch('/api/auth/me')
@@ -45,7 +47,7 @@ export function App() {
     await fetch('/api/auth/me', { method: 'DELETE' }).catch(() => {});
     setAuthUser(null);
     setAppointments([]);
-    setPortalOpen(false);
+    if (isProfilePage) openHomePage();
   };
   const [legalPage, setLegalPage] = useState<'privacy' | 'terms' | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -68,12 +70,21 @@ export function App() {
     const targetPath = doc === 'privacy' ? '/privacy-policy' : '/terms-and-conditions';
     window.history.pushState({}, '', targetPath);
     setLegalPage(doc);
+    setIsProfilePage(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openProfilePage = () => {
+    window.history.pushState({}, '', '/profile');
+    setIsProfilePage(true);
+    setLegalPage(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openHomePage = () => {
     window.history.pushState({}, '', '/');
     setLegalPage(null);
+    setIsProfilePage(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -158,17 +169,29 @@ export function App() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
 
-      {!legalPage && (
+      {!legalPage && !isProfilePage && (
         <Navbar
           onScheduleClick={() => {
             scrollToSection('book');
           }}
           authUser={authUser}
-          onOpenPortal={() => setPortalOpen(true)}
+          onOpenPortal={openProfilePage}
         />
       )}
 
-      {legalPage ? (
+      {isProfilePage && authUser ? (
+        <ClientProfilePage
+          user={authUser}
+          appointments={appointments}
+          onBack={openHomePage}
+          onSignOut={() => void handleSignOut()}
+          onBookNew={() => {
+            openHomePage();
+            setTimeout(() => scrollToSection('book'), 80);
+          }}
+          onUserUpdated={setAuthUser}
+        />
+      ) : legalPage ? (
         <LegalPage
           docType={legalPage}
           onBack={openHomePage}
@@ -211,17 +234,6 @@ export function App() {
       )}
 
       <VisitAndFooter onOpenLegal={openLegalPage} />
-
-      {authUser && (
-        <ClientPortalModal
-          open={portalOpen}
-          user={authUser}
-          appointments={appointments}
-          onClose={() => setPortalOpen(false)}
-          onSignOut={() => void handleSignOut()}
-          onBookNew={() => scrollToSection('book')}
-        />
-      )}
 
       <MobileStickyBar onScheduleClick={() => scrollToSection('book')} />
     </div>
