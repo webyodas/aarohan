@@ -127,9 +127,10 @@ export function VisitAndFooter({ onOpenLegal }: VisitAndFooterProps) {
               href="https://webyodas.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-200/55 transition-colors duration-200 hover:text-blue-100"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-blue-200/25 bg-white/5 px-3 py-1 text-blue-100/85 underline decoration-blue-200/45 underline-offset-4 transition-colors duration-200 hover:border-blue-200/50 hover:bg-white/10 hover:text-white"
             >
-              Website by WebYodas
+              <span>Website by WebYodas</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
