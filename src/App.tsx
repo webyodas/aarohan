@@ -92,11 +92,19 @@ export function App() {
     const active = await fetchActiveCounselors();
     setCounselors(active);
 
-    const slugParam = new URLSearchParams(window.location.search).get('counselor');
+    const pathMatch = window.location.pathname.match(/^\/counselor\/([^/]+)\/?$/i);
+    const slugParam =
+      (pathMatch ? decodeURIComponent(pathMatch[1]) : null) ||
+      new URLSearchParams(window.location.search).get('counselor');
     if (slugParam) {
       const matched = active.find((c) => c.slug === slugParam);
       if (matched) {
         setSelectedCounselorId(matched.id);
+        if (pathMatch) {
+          setTimeout(() => {
+            document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
+          }, 250);
+        }
       }
     }
   }, []);
