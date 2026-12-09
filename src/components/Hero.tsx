@@ -114,15 +114,15 @@ export function Hero({ onScheduleClick, onExploreCompass }: HeroProps) {
 
           <div ref={visualRef} className="lg:col-span-6">
             <div className="rounded-[2rem] border border-[#062357]/10 bg-white/85 p-2 shadow-xl shadow-[#062357]/10 sm:p-2.5">
-              <div className="overflow-hidden rounded-[1.55rem] bg-[#E8F2FF]">
+              <div className="aspect-video overflow-hidden rounded-[1.55rem] bg-[#E8F2FF]">
                 <img
                   ref={imgRef}
                   src="/assets/hero-ascent.jpg"
-                  alt="A young student looking toward sunlit blue mountain peaks and an ascending golden path"
+                  alt="Aarohan Center Focus, Believe, and Discipline wall frames"
                   width={1280}
                   height={720}
                   fetchPriority="high"
-                  className="block aspect-[16/10] w-full object-cover object-center sm:aspect-[16/11]"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3 pb-1.5 pt-1 text-xs text-[var(--ink-secondary)] sm:text-sm">
