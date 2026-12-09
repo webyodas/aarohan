@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Calendar,
   CheckCircle2,
@@ -47,6 +47,7 @@ export function BookingSection({
   const [ageOrGrade, setAgeOrGrade] = useState('');
   const [sessionMode, setSessionMode] = useState(SESSION_MODES[0]);
   const [preferredDate, setPreferredDate] = useState('');
+  const dateInputRef = useRef<HTMLInputElement>(null);
   const [preferredSlot, setPreferredSlot] = useState(TIME_SLOTS[0]);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -532,12 +533,20 @@ export function BookingSection({
                           <Calendar className="h-4 w-4 text-[#1669D9]" aria-hidden="true" />
                         </div>
                         <input
+                          ref={dateInputRef}
                           id="preferred-date"
                           name="preferred_date"
                           type="date"
                           min={todayIso}
                           value={preferredDate}
                           onChange={(e) => setPreferredDate(e.target.value)}
+                          onClick={() => {
+                            try {
+                              dateInputRef.current?.showPicker?.();
+                            } catch {
+                              // Fallback to native focus
+                            }
+                          }}
                           aria-label="Preferred Date (DD/MM/YYYY)"
                           className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
                         />
